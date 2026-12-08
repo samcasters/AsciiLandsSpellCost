@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace AsciiLandsSpellCost;
 
 public static class Program
@@ -41,7 +43,18 @@ public static class Program
         foreach (var glyph in result.Glyphs)
             Console.WriteLine($"{glyph.Glyph} {glyph.Worth}");
 
-        Console.WriteLine($"Cost: {result.Total}");
+        if (result.LengthMultiplier is not decimal multiplier || result.Total is not decimal total)
+        {
+            Console.WriteLine(
+                $"A spell of {result.Length} characters is outside the length table (1 to 10).");
+            return 1;
+        }
+
+        Console.WriteLine($"Length: {result.Length} x {Format(multiplier)}");
+        Console.WriteLine($"Cost: {Format(total)}");
         return 0;
     }
+
+    private static string Format(decimal value) =>
+        value.ToString("0.##", CultureInfo.InvariantCulture);
 }
