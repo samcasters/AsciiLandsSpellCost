@@ -1,0 +1,13 @@
+bin/
+obj/
+publish/
+*.user
+.vs/
+
+# Local project notes. These stay on this PC.
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.grok/
+.cursor/
+.github/copilot-instructions.md
